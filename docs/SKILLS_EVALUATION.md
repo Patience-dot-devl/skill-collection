@@ -1,7 +1,7 @@
 ---
 title: Evaluation of vendored skills against the current workflow
 status: live
-updated: 2026-10-18
+updated: 2026-12-16
 depends_on:
   - ../foundation/data-sources.md
   - ../sources/skill-baselines-2026-10-18/README.md
@@ -17,17 +17,26 @@ Anything vendored here is only worth adopting if it fills a real gap rather than
 those.
 
 Of the ~30 skills in the source post, four passed verification (real repo, actively maintained,
-concrete SKILL.md) *and* fill a gap in that built-in set well enough to vendor into
-[`skills/vendored/`](../skills/vendored/). Everything else is documented in [`README.md`](../README.md) as a link-only
+concrete SKILL.md) *and* fill a gap in that built-in set well enough to vendor. Three of them ship
+in the `dev-tools` plugin; Superpowers was kept as a reference copy until 2026-12-16 (see below).
+Everything else is documented in [`README.md`](../README.md) as a link-only
 reference — either it overlaps with what we already have, is a full application rather than a
 drop-in skill, or its quality/maintenance couldn't be confirmed.
 
-## Vendored (`skills/vendored/`, and the `dev-tools` plugin)
+## Vendored (the `dev-tools` plugin, and formerly `skills/vendored/`)
 
 `pypict`, `ffuf` and `webapp-testing` moved to `skills/dev-tools/skills/` so they can be installed
 as the `dev-tools` plugin; their files are unchanged. Superpowers stays here as a reference copy.
 
-### `superpowers/` — 15 skills from obra/superpowers (MIT, commit `bb92a77`, v7.0.0)
+### `superpowers/` — 15 skills from obra/superpowers (MIT, commit `bb92a77`, v7.0.0) — removed 2026-12-16
+
+The copy in `skills/vendored/superpowers/` was removed on 2026-12-16, which carries out the "Drop"
+verdict in the [triage](#triage-keep-slim-drop-2026-10-18). Upstream had moved to v7.1.0
+(`522986d`, 2026-12-12), with changes in 11 of the 15 skills. Those changes include fixes for
+agents that committed to `main` without permission and deleted uncommitted files during worktree
+cleanup, so the v7.0.0 copy was not safe to copy from. The verdicts below are kept as a record of
+which skills overlap with the built-in set; they were written against `d884ae0`. For the current
+skills, install `superpowers@claude-plugins-official`.
 
 | Skill | Fills a gap? | Notes |
 |---|---|---|
@@ -152,12 +161,13 @@ not tested. `performance-report`, `seo-audit` and the landing-pages skills were 
 
 ## Triage: keep, slim, drop (2026-10-18)
 
-A recommendation, not yet carried out. Vendored skills can only be kept or dropped; slimming applies
+A recommendation. The Superpowers drop was carried out on 2026-12-16; the rest is not yet carried
+out. Vendored skills can only be kept or dropped; slimming applies
 to skills that are forked or written here.
 
 | Verdict | Skills | Why |
 |---|---|---|
-| Drop | `skills/vendored/superpowers/` (15) | Not in the marketplace. The official `superpowers` plugin is installed and newer; the copy here only goes stale |
+| Drop (done 2026-12-16) | `skills/vendored/superpowers/` (15) | Not in the marketplace. The official `superpowers` plugin is installed and newer; the copy here only goes stale |
 | Drop | `marketing:brand-review` | No extra catches in the baseline test and more false positives. The value is in the user's own brand guide, not in the template |
 | Drop | `marketing:email-sequence` | Lost 2 of 3 pairs to no skill |
 | Drop | `marketing:content-creation` | Background twin of `draft-content`; the same job under a second trigger |
@@ -169,15 +179,9 @@ to skills that are forked or written here.
 | Keep | `marketing:page-audit`, `repo-playbooks` (4) | Scripts and repo conventions; both already have evals |
 | Test next | `cro`, `copywriting`, `ab-testing`, `core-web-vitals`, `performance`, `seo-aeo-best-practices`, `content-experimentation-best-practices`, `marketing:performance-report`, `marketing:seo-audit` | Mostly general knowledge; run the same baseline before keeping |
 
-## Important caveat: vendoring ≠ installed
+## Vendoring and installing
 
-This section applies to what remains in `skills/vendored/` (Superpowers). The `marketing`,
-`repo-playbooks` and `dev-tools` plugins are installable through the marketplace manifest.
-
-Copying these `SKILL.md` files into `skills/vendored/` makes them reviewable and diffable in this
-repo, but Claude Code doesn't discover skills from an arbitrary repo path — it looks in
-`~/.claude/skills/` (personal, global) or a project's own `.claude/skills/` directory (or a
-plugin/marketplace). None of that has been touched. To actually put one of these to work, the
-concrete next step is copying (or symlinking) the specific skill directory into `~/.claude/skills/`
-or a target project's `.claude/skills/` — that's a global-config change, so it's worth deciding
-per-skill rather than doing it wholesale.
+Every skill in this repo is now installable through the marketplace manifest. Claude Code does not
+discover skills from an arbitrary repo path: it looks in `~/.claude/skills/`, a project's own
+`.claude/skills/`, or an installed plugin. A skill that is vendored here only for reference does
+nothing until one of those points to it.

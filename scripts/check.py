@@ -45,7 +45,6 @@ OWN_URL_PREFIXES = []  # e.g. ["https://github.com/your-org/your-repo/blob/main/
 # Vendored upstream files stay exactly as received, so the links, frontmatter and file-name
 # checks skip them. The secrets check still runs on them. Add a prefix when vendoring a new source.
 VENDORED_PATHS = [
-    "skills/vendored/",
     "skills/dev-tools/skills/",
     "skills/landing-pages/skills/",
     "skills/repo-playbooks/skills/setup-repo/assets/",  # templates link to a layout they are copied into

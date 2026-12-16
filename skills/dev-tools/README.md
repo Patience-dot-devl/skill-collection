@@ -16,8 +16,8 @@ sources with one edit (below); see [docs/SKILLS_EVALUATION.md](../../docs/SKILLS
   then. Remove the line to let Claude trigger it on its own.
 
 Superpowers is not included: install it from the official marketplace
-(`superpowers@claude-plugins-official`), which carries a newer version than the copy in
-`skills/vendored/`.
+(`superpowers@claude-plugins-official`). The reference copy that was kept in `skills/vendored/`
+was removed on 2026-12-16 because it had fallen behind upstream.
 
 ## Install
 

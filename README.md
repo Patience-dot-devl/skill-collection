@@ -42,9 +42,9 @@ Four of the skills below were verified, pulled in as actual files, and evaluated
 this environment (Claude Code + Conductor) already ships built-in — see
 **[docs/SKILLS_EVALUATION.md](docs/SKILLS_EVALUATION.md)** for the full gap analysis (what's redundant, what's
 complementary, what needs adapting). Three of them (`pypict`, `ffuf`, `webapp-testing`) now ship in
-the `dev-tools` plugin. Superpowers (15 skills) stays in
-**[skills/vendored/](skills/vendored/)** for reference; install it from
-`superpowers@claude-plugins-official` instead.
+the `dev-tools` plugin. The fourth, Superpowers (15 skills), is no longer kept here: the reference
+copy fell behind upstream and was removed on 2026-12-16. Install it from
+`superpowers@claude-plugins-official` if you want it.
 
 ## Marketing plugin
 
@@ -113,7 +113,7 @@ Contributions follow the repository's
 
 ## The essentials
 
-- **[obra/superpowers](https://github.com/obra/superpowers)** — the flagship skills framework: brainstorming, TDD enforcement, systematic debugging, execution planning, code review, git-worktree workflows, all via slash commands. Confirmed skill directories: `brainstorming`, `test-driven-development`, `systematic-debugging`, `using-git-worktrees`, `finishing-a-development-branch`, `executing-plans`, `writing-plans`, `subagent-driven-development`, `dispatching-parallel-agents`, `receiving-code-review`, `requesting-code-review`, `verification-before-completion`. Extremely active, by far the most starred skill repo out there — the default recommendation for coding work.
+- **[obra/superpowers](https://github.com/obra/superpowers)** — the flagship skills framework: brainstorming, TDD enforcement, systematic debugging, execution planning, code review, git-worktree workflows, all via slash commands. Confirmed skill directories: `brainstorming`, `test-driven-development`, `systematic-debugging`, `using-git-worktrees`, `finishing-a-development-branch`, `executing-plans`, `writing-plans`, `subagent-driven-development`, `dispatching-parallel-agents`, `receiving-code-review`, `requesting-code-review`, `verification-before-completion`. Extremely active, by far the most starred skill repo out there. Not vendored here; see [docs/SKILLS_EVALUATION.md](docs/SKILLS_EVALUATION.md) for which of its skills overlap with the built-in set.
 - **[obra/superpowers-lab](https://github.com/obra/superpowers-lab)** — experimental/bleeding-edge companion to Superpowers, for trying new techniques before they land in the stable repo.
 - **[yusufkaraaslan/Skill_Seekers](https://github.com/yusufkaraaslan/Skill_Seekers)** — turns any documentation site, GitHub repo, or PDF into a Claude Skill automatically. Highest-leverage pick if you work with internal/niche frameworks Claude doesn't know about (~14.4k stars, actively maintained).
 
