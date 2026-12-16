@@ -40,3 +40,13 @@ names the one it corrects; never edit or delete old entries.
   on Opus 5.5 and Haiku 5.5: 9 wins with the skill, 5 without, 1 tie; 14 of 15 differences small.
   Source: [`sources/skill-baselines-2026-10-18/`](../sources/skill-baselines-2026-10-18/README.md).
 - Added "Triage: keep, slim, drop" as a recommendation. Nothing was removed or rewritten yet.
+
+## 2026-12-16
+
+- Removed `skills/vendored/superpowers/` (15 skills), carrying out the "Drop" verdict from the
+  2026-10-18 triage. The copy was pinned at `bb92a77` (v7.0.0). Upstream is at v7.1.0 (`522986d`,
+  2026-12-12): 4 commits ahead, with changes in 11 of the 15 skills, including fixes for agents that
+  committed to `main` without permission and deleted uncommitted files during worktree cleanup.
+  Source: `gh api repos/obra/superpowers/compare/bb92a77...main` and the v7.1.0 release notes.
+- Kept the skill-by-skill Superpowers verdicts as a record and marked the section as removed.
+  Replaced the "vendoring ≠ installed" caveat, which only applied to that copy.

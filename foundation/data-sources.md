@@ -1,7 +1,7 @@
 ---
 title: Data sources
 status: live
-updated: 2026-10-14
+updated: 2026-12-16
 depends_on: []
 ---
 
@@ -15,7 +15,7 @@ another document. "Last checked" is the date the commit and licence were read fr
 
 | What | Where | Owner | Pinned in repo | How to read it | Licence | Last checked | Status |
 |---|---|---|---|---|---|---|---|
-| Superpowers (15 skills) | [obra/superpowers](https://github.com/obra/superpowers) | obra | `bb92a77` | `gh api repos/obra/superpowers/commits/d884ae0` | MIT | 2026-10-14 | live |
+| Superpowers (15 skills) | [obra/superpowers](https://github.com/obra/superpowers) | obra | none (was `bb92a77`, v7.0.0) | `gh api repos/obra/superpowers/releases/latest` | MIT | 2026-12-16 | removed 2026-12-16; upstream at v7.1.0 (`522986d`). Install `superpowers@claude-plugins-official` instead |
 | pypict skill | [omkamal/pypict-claude-skill](https://github.com/omkamal/pypict-claude-skill) | omkamal | `fbda212` | `gh api repos/omkamal/pypict-claude-skill/commits/fbda212` | MIT (`LICENSE` in the skill; GitHub reports none) | 2026-10-14 | live |
 | ffuf skill | [jthack/ffuf_claude_skill](https://github.com/jthack/ffuf_claude_skill) | jthack | `50fd4af` | `gh api repos/jthack/ffuf_claude_skill/commits/50fd4af` | README says MIT; no `LICENSE` file upstream | 2026-10-14 | live, licence unconfirmed |
 | webapp-testing | [anthropics/skills](https://github.com/anthropics/skills) | Anthropic | `9d2f1ae` | `gh api repos/anthropics/skills/commits/9d2f1ae` | Apache-2.0 (`LICENSE.txt` in the skill) | 2026-10-14 | live |

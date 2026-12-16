@@ -15,7 +15,7 @@ application. The plugins live under `skills/`.
 
 | Path | What it holds | Rule |
 |---|---|---|
-| `skills/dev-tools/skills/`, `skills/landing-pages/skills/`, `skills/vendored/` | Vendored upstream skills | Keep exactly as received. Do not edit. Change them only by re-vendoring at a new pinned commit |
+| `skills/dev-tools/skills/`, `skills/landing-pages/skills/` | Vendored upstream skills | Keep exactly as received. Do not edit. Change them only by re-vendoring at a new pinned commit |
 | `skills/marketing/`, `skills/repo-playbooks/` | Forks and skills written here | Edit freely; record changes in the plugin README |
 | `docs/` | Curated documents, one topic per file | Start from `templates/doc-template.md`. Frontmatter required |
 | `foundation/` | Register of live sources | Frontmatter required |
